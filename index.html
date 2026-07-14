@@ -108,6 +108,39 @@ footer .assinatura{border-top:1px solid rgba(255,255,255,.15);margin-top:36px;pa
   display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:.82rem;color:#a9bdae}
 footer .assinatura strong{color:#fff}
 @media(max-width:820px){footer .cols{grid-template-columns:1fr}.top-bar .gov{display:none}}
+/* ===== MOBILE ===== */
+nav.menu{position:relative}
+@media(max-width:640px){
+  html{scroll-padding-top:150px}
+  .top-bar{padding:10px 0;gap:12px}
+  .brasao{width:44px;height:44px}
+  .top-bar .ident h1{font-size:1.12rem}
+  .top-bar .ident p{font-size:.62rem;letter-spacing:.08em}
+  nav.menu{gap:0;padding:6px 0;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav.menu a{font-size:.8rem;padding:7px 9px}
+  nav.menu a.cadeia{margin-left:6px}
+  .hero{min-height:auto}
+  .hero .wrap{padding:40px 0 34px}
+  .hero .selo{font-size:.68rem;padding:6px 12px}
+  .hero p.sub{font-size:1rem}
+  .hero .destaques{gap:18px 22px;margin-top:26px}
+  .hero .destaques div{min-width:44%}
+  .faixa-dino{font-size:.82rem;padding:10px 14px}
+  .cap{padding:44px 0}
+  .cap .num-marca{font-size:7rem;top:-10px}
+  .cap h3{font-size:1.5rem}
+  .cap .lead{font-size:.98rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:26px}
+  .card{padding:18px 16px}
+  .card .valor{font-size:2rem}
+  .narrativa,.chart-box{padding:20px 18px}
+  .cap-foto img{max-height:280px}
+}
+@media(max-width:380px){
+  .hero .destaques div{min-width:100%}
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
