@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Painel Administrativo — Agudo em Números</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" href="brasao.svg" type="image/svg+xml" />
+<style>
+:root{--verde:#0e7a3d;--verde-esc:#0a5c2e;--dourado:#f5a623;--tinta:#1c2530;--cinza:#5b6672;--linha:#e6e8eb;--bg:#f4f6f4;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--tinta);background:var(--bg);line-height:1.5}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif}
+a{color:var(--verde)}
+.wrap{width:min(1080px,94vw);margin:0 auto}
+header{background:var(--verde-esc);color:#fff;padding:16px 0}
+header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px}
+header h1{font-size:1.1rem}
+header .sair{margin-left:auto;font-size:.85rem;color:#cfe6d6;cursor:pointer;background:none;border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:8px}
+/* LOGIN */
+.login{max-width:400px;margin:70px auto;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:34px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.login h2{font-size:1.4rem;margin-bottom:6px}
+.login p{color:var(--cinza);font-size:.9rem;margin-bottom:20px}
+.login input{width:100%;padding:12px 14px;border:1px solid var(--linha);border-radius:10px;font:inherit;margin-bottom:12px}
+.login button{width:100%;padding:12px;border:none;border-radius:10px;background:var(--verde);color:#fff;font-weight:700;cursor:pointer;font-size:.95rem}
+.login .msg{font-size:.85rem;margin-top:14px;padding:10px;border-radius:8px;display:none}
+.login .msg.ok{display:block;background:#e7f6ec;color:#0a5c2e}
+.login .msg.err{display:block;background:#fdeaea;color:#b3261e}
+/* APP */
+#app{display:none;padding:26px 0 80px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--linha);margin-bottom:24px;flex-wrap:wrap}
+.tabs button{background:none;border:none;padding:12px 18px;font:inherit;font-weight:600;color:var(--cinza);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--verde);border-color:var(--verde)}
+.pane{display:none}.pane.on{display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:hidden;font-size:.88rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--linha)}
+th{background:#f0f3f0;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--cinza)}
+tr.auto td{background:#fff9ec}
+td input,td textarea{width:100%;border:1px solid var(--linha);border-radius:7px;padding:7px;font:inherit}
+td input:disabled{background:#f4f2ea;color:#8a7a4a}
+.badge{display:inline-block;font-size:.66rem;font-weight:700;background:var(--dourado);color:#4a3708;padding:2px 7px;border-radius:20px;margin-left:6px}
+.btn{padding:9px 16px;border:none;border-radius:9px;background:var(--verde);color:#fff;font-weight:700;cursor:pointer;font-size:.85rem}
+.btn.g{background:var(--dourado);color:#4a3708}
+.btn.o{background:#eef1ee;color:var(--tinta)}
+.row-actions{display:flex;gap:8px;align-items:center;margin:16px 0}
+.hint{font-size:.85rem;color:var(--cinza);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--verde-esc);color:#fff;padding:14px 20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;font-size:.9rem}
+textarea.json{min-height:70px;font-family:ui-monospace,monospace;font-size:.8rem}
+.dz{border:2px dashed var(--dourado);border-radius:14px;padding:34px;text-align:center;background:#fffdf4;color:#7a5e10;cursor:pointer}
+.dz.drag{background:#fff6dd}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login">
+  <h2>Painel Administrativo</h2>
+  <p>Agudo em Números · acesso restrito à equipe autorizada</p>
+  <input type="email" id="email" placeholder="seu-email@exemplo.com" />
+  <button id="btnLogin">Receber link de acesso</button>
+  <div class="msg" id="loginMsg"></div>
+</div>
+
+<!-- APP -->
+<div id="appHeader" style="display:none">
+  <header><div class="wrap">
+    <img src="brasao.svg" alt="" /><h1>Agudo em Números — Administração</h1>
+    <button class="sair" id="btnSair">Sair</button>
+  </div></header>
+</div>
+
+<div id="app"><div class="wrap">
+  <div class="tabs">
+    <button class="on" data-t="ind">Indicadores</button>
+    <button data-t="ser">Gráficos</button>
+    <button data-t="pla">Planilha (Empresas)</button>
+  </div>
+
+  <!-- INDICADORES -->
+  <div class="pane on" id="pane-ind">
+    <p class="hint">Edite os valores dos cards do portal. Indicadores marcados com <span class="badge">AUTO</span> são atualizados automaticamente pelos conectores (IBGE/Comex) e ficam travados.</p>
+    <div class="row-actions"><button class="btn" id="salvarInd">Salvar indicadores</button></div>
+    <table><thead><tr><th>Capítulo</th><th>Rótulo</th><th>Valor</th><th>Prefixo</th><th>Sufixo</th><th>Fonte</th><th>Ref.</th></tr></thead>
+    <tbody id="tbInd"></tbody></table>
+  </div>
+
+  <!-- SÉRIES -->
+  <div class="pane" id="pane-ser">
+    <p class="hint">Edite as séries dos gráficos. Rótulos e valores em formato JSON (ex.: <code>["2020","2021"]</code> e <code>[10,20]</code>).</p>
+    <div class="row-actions"><button class="btn" id="salvarSer">Salvar gráficos</button></div>
+    <table><thead><tr><th>Título</th><th>Rótulos (labels)</th><th>Valores</th><th>Fonte</th></tr></thead>
+    <tbody id="tbSer"></tbody></table>
+  </div>
+
+  <!-- PLANILHA -->
+  <div class="pane" id="pane-pla">
+    <p class="hint">Importe a base de empresas (extrato da Receita Federal / Oportunidados) em CSV. Colunas esperadas: <code>bairro, setor, cnae_desc, porte, mei, ano_abertura</code>. A importação <strong>substitui</strong> toda a base atual.</p>
+    <div class="dz" id="dz">📄 Clique ou arraste o arquivo CSV aqui<br><small id="dzInfo">base atual: <span id="nEmp">—</span> empresas</small></div>
+    <input type="file" id="file" accept=".csv" style="display:none" />
+    <div class="row-actions" style="margin-top:16px">
+      <button class="btn g" id="btnImportar" disabled>Importar e substituir base</button>
+      <span id="preview" style="font-size:.85rem;color:var(--cinza)"></span>
+    </div>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://kqblnfkynhfvaztnpujw.supabase.co';
+const SUPABASE_KEY='sb_publishable_hsjMqk4-9a7gDp8zxhQNLg_M7sXAm1U';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+
+/* ---------- AUTH ---------- */
+document.getElementById('btnLogin').onclick=async()=>{
+  const email=document.getElementById('email').value.trim();
+  const msg=document.getElementById('loginMsg');
+  if(!email){msg.className='msg err';msg.textContent='Informe um e-mail.';return;}
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href}});
+  if(error){msg.className='msg err';msg.textContent='Erro: '+error.message;}
+  else{msg.className='msg ok';msg.textContent='Link enviado! Verifique seu e-mail e clique para entrar.';}
+};
+document.getElementById('btnSair').onclick=async()=>{await sb.auth.signOut();location.reload();};
+
+async function checarSessao(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){
+    document.getElementById('login').style.display='none';
+    document.getElementById('appHeader').style.display='block';
+    document.getElementById('app').style.display='block';
+    carregarTudo();
+  }
+}
+sb.auth.onAuthStateChange((_e,s)=>{if(s)checarSessao();});
+checarSessao();
+
+/* ---------- TABS ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById('pane-'+b.dataset.t).classList.add('on');
+});
+
+/* ---------- INDICADORES ---------- */
+let INDS=[];
+async function carregarInd(){
+  const {data}=await sb.from('ag_indicadores').select('*').order('capitulo').order('ordem');
+  INDS=data||[];
+  document.getElementById('tbInd').innerHTML=INDS.map((i,ix)=>`
+    <tr class="${i.auto?'auto':''}">
+      <td>${i.capitulo}</td>
+      <td>${i.rotulo||''}${i.auto?'<span class="badge">AUTO</span>':''}</td>
+      <td><input type="number" step="any" data-ix="${ix}" data-f="valor" value="${i.valor??''}" ${i.auto?'disabled':''}></td>
+      <td><input data-ix="${ix}" data-f="prefixo" value="${i.prefixo||''}" ${i.auto?'disabled':''}></td>
+      <td><input data-ix="${ix}" data-f="sufixo" value="${i.sufixo||''}" ${i.auto?'disabled':''}></td>
+      <td><input data-ix="${ix}" data-f="fonte" value="${i.fonte||''}" ${i.auto?'disabled':''}></td>
+      <td><input data-ix="${ix}" data-f="data_referencia" value="${i.data_referencia||''}" ${i.auto?'disabled':''}></td>
+    </tr>`).join('');
+}
+document.getElementById('tbInd').addEventListener('input',e=>{
+  const ix=e.target.dataset.ix,f=e.target.dataset.f;if(ix==null)return;
+  INDS[ix][f]=f==='valor'?parseFloat(e.target.value):e.target.value;
+});
+document.getElementById('salvarInd').onclick=async()=>{
+  const editaveis=INDS.filter(i=>!i.auto).map(i=>({chave:i.chave,capitulo:i.capitulo,rotulo:i.rotulo,sublabel:i.sublabel,
+    valor:i.valor,prefixo:i.prefixo,sufixo:i.sufixo,decimais:i.decimais,fonte:i.fonte,data_referencia:i.data_referencia,ordem:i.ordem,auto:i.auto}));
+  const {error}=await sb.from('ag_indicadores').upsert(editaveis);
+  toast(error?('Erro: '+error.message):'Indicadores salvos ✔');
+};
+
+/* ---------- SÉRIES ---------- */
+let SERS=[];
+async function carregarSer(){
+  const {data}=await sb.from('ag_series').select('*').order('chave');
+  SERS=data||[];
+  document.getElementById('tbSer').innerHTML=SERS.map((s,ix)=>`
+    <tr>
+      <td><input data-ix="${ix}" data-f="titulo" value="${(s.titulo||'').replace(/"/g,'&quot;')}"></td>
+      <td><textarea class="json" data-ix="${ix}" data-f="labels">${JSON.stringify(s.labels)}</textarea></td>
+      <td><textarea class="json" data-ix="${ix}" data-f="valores">${JSON.stringify(s.valores)}</textarea></td>
+      <td><input data-ix="${ix}" data-f="fonte" value="${(s.fonte||'').replace(/"/g,'&quot;')}"></td>
+    </tr>`).join('');
+}
+document.getElementById('tbSer').addEventListener('input',e=>{
+  const ix=e.target.dataset.ix,f=e.target.dataset.f;if(ix==null)return;
+  if(f==='labels'||f==='valores'){try{SERS[ix][f]=JSON.parse(e.target.value);e.target.style.borderColor='';}catch{e.target.style.borderColor='#d0353b';}}
+  else SERS[ix][f]=e.target.value;
+});
+document.getElementById('salvarSer').onclick=async()=>{
+  const {error}=await sb.from('ag_series').upsert(SERS.map(s=>({chave:s.chave,titulo:s.titulo,labels:s.labels,valores:s.valores,fonte:s.fonte})));
+  toast(error?('Erro: '+error.message):'Gráficos salvos ✔');
+};
+
+/* ---------- PLANILHA (CSV → ag_empresas) ---------- */
+let LINHAS=[];
+const dz=document.getElementById('dz'),file=document.getElementById('file');
+dz.onclick=()=>file.click();
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('drag');};
+dz.ondragleave=()=>dz.classList.remove('drag');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('drag');if(e.dataTransfer.files[0])lerCSV(e.dataTransfer.files[0]);};
+file.onchange=()=>{if(file.files[0])lerCSV(file.files[0]);};
+function lerCSV(f){
+  const r=new FileReader();
+  r.onload=()=>{
+    const linhas=r.result.split(/\r?\n/).filter(x=>x.trim());
+    const head=linhas.shift().split(/[;,]/).map(h=>h.trim().toLowerCase());
+    LINHAS=linhas.map(l=>{const c=l.split(/[;,]/);const o={};head.forEach((h,i)=>o[h]=(c[i]||'').trim());
+      return {bairro:o.bairro,setor:o.setor,cnae_desc:o.cnae_desc||o.cnae||'',porte:o.porte,
+        mei:/^(1|true|sim|s)$/i.test(o.mei||''),situacao:o.situacao||'Ativa',ano_abertura:parseInt(o.ano_abertura||o.ano)||null};});
+    document.getElementById('preview').textContent=LINHAS.length+' linhas lidas.';
+    document.getElementById('btnImportar').disabled=LINHAS.length===0;
+  };
+  r.readAsText(f,'utf-8');
+}
+document.getElementById('btnImportar').onclick=async()=>{
+  if(!confirm('Isto substitui TODA a base de empresas por '+LINHAS.length+' linhas. Continuar?'))return;
+  await sb.from('ag_empresas').delete().neq('id',-1);
+  for(let i=0;i<LINHAS.length;i+=500){
+    const {error}=await sb.from('ag_empresas').insert(LINHAS.slice(i,i+500));
+    if(error){toast('Erro: '+error.message);return;}
+  }
+  toast('Base importada: '+LINHAS.length+' empresas ✔');contarEmp();
+};
+async function contarEmp(){const {count}=await sb.from('ag_empresas').select('*',{count:'exact',head:true});document.getElementById('nEmp').textContent=(count??'—');}
+
+function carregarTudo(){carregarInd();carregarSer();contarEmp();}
+</script>
+</body>
+</html>
