@@ -25,20 +25,28 @@ h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1180px,92vw);margin:0 auto}
 
-/* ===== HEADER (dois níveis) ===== */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-.top-bar{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha)}
+/* ===== HEADER (padrão oficial da Prefeitura — 3 níveis) ===== */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--linha)}
+.util-bar{background:var(--vinho);color:#fff}
+.util-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:.76rem}
+.util-inner span{opacity:.92}
+.util-inner a{color:#efd7e6;font-weight:600;white-space:nowrap}
+.util-inner a:hover{color:#fff}
+.top-bar{display:flex;align-items:center;gap:18px;padding:14px 0}
 .brasao{width:52px;height:52px;flex:none}
-.top-bar .ident h1{font-size:1.32rem;font-weight:700;line-height:1.05;color:var(--verde-esc)}
-.top-bar .ident p{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);font-weight:600}
+.logo-of{height:52px;width:auto;flex:none;display:block}
+.top-bar .ident{border-left:2px solid var(--linha);padding-left:18px}
+.top-bar .ident h1{font-size:1.22rem;font-weight:700;line-height:1.05;color:var(--vinho)}
+.top-bar .ident p{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);font-weight:600}
 .top-bar .gov{margin-left:auto;text-align:right;font-size:.72rem;color:var(--cinza);line-height:1.3}
 .top-bar .gov strong{color:var(--tinta);display:block;font-size:.8rem}
-nav.menu{display:flex;align-items:center;gap:2px;padding:8px 0;overflow-x:auto;scrollbar-width:none}
+.menu-wrap{border-top:3px solid var(--verde);background:#faf8f4}
+nav.menu{display:flex;align-items:center;gap:2px;padding:6px 0;overflow-x:auto;scrollbar-width:none}
 nav.menu::-webkit-scrollbar{display:none}
-nav.menu a{font-size:.82rem;font-weight:600;color:var(--cinza);padding:7px 11px;border-radius:8px;white-space:nowrap;transition:.15s}
-nav.menu a:hover{color:var(--verde);background:#eef4ee}
-nav.menu a.cadeia{margin-left:auto;color:#3a2a08;background:linear-gradient(135deg,var(--dourado),#e5c454);box-shadow:0 4px 14px rgba(201,162,39,.4);font-weight:700}
-nav.menu a.cadeia:hover{filter:brightness(1.05)}
+nav.menu a{font-size:.8rem;font-weight:600;color:var(--tinta);padding:8px 12px;border-radius:7px;white-space:nowrap;transition:.15s;text-transform:uppercase;letter-spacing:.02em}
+nav.menu a:hover{color:var(--vinho);background:#f2e9ef}
+nav.menu a.cadeia{margin-left:auto;color:#3a2a08;background:linear-gradient(135deg,var(--dourado),#f7bb4a);box-shadow:0 4px 14px rgba(245,166,35,.4);font-weight:700;text-transform:none}
+nav.menu a.cadeia:hover{filter:brightness(1.04);color:#3a2a08}
 
 /* ===== HERO ===== */
 .hero{position:relative;min-height:520px;display:flex;align-items:flex-end;overflow:hidden;
@@ -112,10 +120,13 @@ footer .assinatura strong{color:#fff}
 nav.menu{position:relative}
 @media(max-width:640px){
   html{scroll-padding-top:150px}
+  .util-inner{font-size:.66rem;gap:8px}
+  .util-inner span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .top-bar{padding:10px 0;gap:12px}
-  .brasao{width:44px;height:44px}
-  .top-bar .ident h1{font-size:1.12rem}
-  .top-bar .ident p{font-size:.62rem;letter-spacing:.08em}
+  .logo-of{height:40px}
+  .top-bar .ident{padding-left:12px}
+  .top-bar .ident h1{font-size:1rem}
+  .top-bar .ident p{font-size:.58rem;letter-spacing:.06em}
   nav.menu{gap:0;padding:6px 0;-webkit-overflow-scrolling:touch;
     -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
   nav.menu a{font-size:.8rem;padding:7px 9px}
@@ -147,18 +158,22 @@ nav.menu{position:relative}
 
 <!-- ===================== HEADER ===================== -->
 <header>
+  <div class="util-bar"><div class="wrap util-inner">
+    <span>Bem-vindo ao Portal de Indicadores do Município de Agudo · RS</span>
+    <a href="https://www.agudo.rs.gov.br" target="_blank" rel="noopener">Site oficial da Prefeitura ↗</a>
+  </div></div>
   <div class="wrap top-bar">
-    <img class="brasao" src="brasao.svg" alt="Brasão de Agudo" />
+    <img class="logo-of" src="Logo Agudo" alt="Prefeitura Municipal de Agudo — Meu Torrão Mais Amigo" />
     <div class="ident">
       <h1>Agudo em Números</h1>
-      <p>Prefeitura Municipal de Agudo · RS</p>
+      <p>Portal de Indicadores</p>
     </div>
     <div class="gov">
-      <strong>Portal de Indicadores</strong>
-      Dados oficiais · atualização contínua
+      <strong>Dados oficiais</strong>
+      Atualização contínua
     </div>
   </div>
-  <div class="wrap">
+  <div class="menu-wrap"><div class="wrap">
     <nav class="menu">
       <a href="#identidade">Identidade</a>
       <a href="#economia">Economia</a>
@@ -174,7 +189,7 @@ nav.menu{position:relative}
       <a href="#cultura">Cultura</a>
       <a class="cadeia" href="cadeia-produtiva.html">◆ Cadeia Produtiva</a>
     </nav>
-  </div>
+  </div></div>
 </header>
 
 <!-- ===================== HERO ===================== -->
